@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Casper
+GenericName=Ghostwriter Desktop
+Comment=Native GPU-accelerated GPUI desktop client for Casper — The Friendly Ghostwriter
+Exec=casper-gpui
+Icon=casper
+Terminal=false
+Categories=Office;Utility;Development;
+StartupWMClass=casper-gpui

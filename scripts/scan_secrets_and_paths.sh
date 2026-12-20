@@ -12,6 +12,9 @@ mapfile -t FILES < <(
     -path './.git' -prune -o \
     -path './.venv' -prune -o \
     -path './target' -prune -o \
+    -path './desktop/electron/node_modules' -prune -o \
+    -path './desktop/electron/dist' -prune -o \
+    -path './desktop/gpui/target' -prune -o \
     -path './raw_inputs' -prune -o \
     -path './__pycache__' -prune -o \
     -path '*/__pycache__' -prune -o \

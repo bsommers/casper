@@ -1,0 +1,37 @@
+appId: io.github.bsommers.casper
+productName: Casper
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - lib/**/*.js
+  - package.json
+extraResources:
+  - from: ../../docs/brand/icon-512x512.png
+    to: brand/icon-512x512.png
+  - from: ../../docs/brand/favicon.ico
+    to: brand/favicon.ico
+  - from: ../../authors
+    to: authors
+    filter:
+      - "**/*"
+      - "!**/*.local.yaml"
+  - from: ../../examples
+    to: examples
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: ../../docs/brand/icon-512x512.png
+  category: Office;Utility
+mac:
+  target:
+    - dmg
+    - zip
+  icon: ../../docs/brand/icon-1024x1024.png
+win:
+  target:
+    - nsis
+    - portable
+  icon: ../../docs/brand/favicon.ico

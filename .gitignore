@@ -18,6 +18,9 @@ htmlcov/
 # Local build, verification & runtime artifacts
 target/
 raw_inputs/
+desktop/electron/node_modules/
+desktop/electron/dist/
+desktop/gpui/target/
 
 # Local input/output sandboxes (ADR 0004)
 input/*

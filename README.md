@@ -58,6 +58,17 @@ Casper enforces a strict downward-only module rank DAG inside `src/casper/` (che
 
 By default, realization runs offline and deterministically via the built-in rule-based engine (`backend="rules"`). Optional external CLI writers (`claude` and `agy`) run only behind explicit opt-in (`--backend claude|agy`) with zero in-process LLM or Hugging Face SDKs, strict zero-invention validation, and configurable fallback to `rules`.
 
+## Desktop Packaging
+
+Casper ships two desktop packaging targets that connect strictly to the local `127.0.0.1` server:
+
+- **Electron cross-platform app** ([desktop/electron/README.md](desktop/electron/README.md)): wraps the local Web UI with hardened renderer isolation for Linux (`AppImage`/`deb`), macOS (`dmg`/`zip`), and Windows (`nsis`/`portable`).
+  - Test: `node --test desktop/electron/test/main.test.js`
+  - Package: `desktop/electron/build-desktop.sh`
+- **Native GPUI Rust executable** ([desktop/gpui/README.md](desktop/gpui/README.md)): standalone GPU-accelerated desktop client with automatic `127.0.0.1` sidecar lifecycle and `--smoke` headless/loopback self-check.
+  - Build: `cargo build --release --locked --manifest-path desktop/gpui/Cargo.toml`
+  - Package: `desktop/gpui/package.sh`
+
 ## Verification
 
 ```bash

@@ -36,6 +36,8 @@ def _iter_text_files() -> list[Path]:
         ".git",
         ".venv",
         "target",
+        "node_modules",
+        "dist",
         "raw_inputs",
         "__pycache__",
         ".pytest_cache",
