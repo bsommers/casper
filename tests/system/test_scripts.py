@@ -34,6 +34,16 @@ def _is_pid_alive(pid: int) -> bool:
         return False
     except PermissionError:
         return True
+    # Treat zombie processes (exited, awaiting PID-1 reap in containers/sandboxes) as not alive.
+    stat_path = Path(f"/proc/{pid}/stat")
+    if stat_path.is_file():
+        try:
+            stat_text = stat_path.read_text(encoding="utf-8", errors="ignore")
+            after_comm = stat_text.rsplit(") ", 1)[1]
+            if after_comm.startswith("Z"):
+                return False
+        except (OSError, IndexError):
+            pass
     return True
 
 

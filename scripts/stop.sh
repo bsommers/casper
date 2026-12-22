@@ -10,13 +10,25 @@ if [[ ! -f "$PID_FILE" ]]; then
 fi
 
 PID="$(tr -d '[:space:]' < "$PID_FILE" || true)"
-if [[ -z "$PID" || ! "$PID" =~ ^[0-9]+$ ]]; then
+if [[ -z "$PID" || ! "$PID" =~ ^[0-9]+$ || "$PID" -le 1 ]]; then
   rm -f "$PID_FILE"
   echo "Removed invalid PID file $PID_FILE."
   exit 0
 fi
 
-if ! kill -0 "$PID" 2>/dev/null; then
+is_pid_running() {
+  local pid="$1"
+  kill -0 "$pid" 2>/dev/null || return 1
+  if [[ -r "/proc/$pid/stat" ]]; then
+    local stat_line="" state=""
+    stat_line="$(cat "/proc/$pid/stat" 2>/dev/null || true)"
+    state="${stat_line##*) }"
+    [[ "${state:0:1}" != "Z" ]] || return 1
+  fi
+  return 0
+}
+
+if ! is_pid_running "$PID"; then
   rm -f "$PID_FILE"
   echo "Removed stale PID file for exited PID $PID."
   exit 0
@@ -36,7 +48,7 @@ fi
 
 kill -TERM "$PID"
 for _ in $(seq 1 50); do
-  if ! kill -0 "$PID" 2>/dev/null; then
+  if ! is_pid_running "$PID"; then
     rm -f "$PID_FILE"
     echo "Stopped Casper server (PID $PID)."
     exit 0

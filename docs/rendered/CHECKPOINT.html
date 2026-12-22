@@ -49,39 +49,38 @@
   <div class="doc-toc-title">On This Page</div>
   <ul class="doc-toc-list">
     <li class="toc-l2"><a href="#completed-pushed-milestones">Completed &amp; Pushed Milestones</a></li>
-    <li class="toc-l2"><a href="#active-uncommitted-work-desktop-packaging-user-install">Active Uncommitted Work (Desktop Packaging &amp; User Install)</a></li>
-    <li class="toc-l3"><a href="#1-desktopelectron-done-verified-uncommitted">1. desktop/electron/ — DONE &amp; VERIFIED (uncommitted)</a></li>
-    <li class="toc-l3"><a href="#2-desktopgpui-done-verified-uncommitted">2. desktop/gpui/ — DONE &amp; VERIFIED (uncommitted)</a></li>
+    <li class="toc-l2"><a href="#completed-desktop-packaging-user-global-install-details">Completed Desktop Packaging &amp; User-Global Install Details</a></li>
+    <li class="toc-l3"><a href="#1-desktopelectron-committed-in-a0b8844">1. desktop/electron/ (committed in a0b8844)</a></li>
+    <li class="toc-l3"><a href="#2-desktopgpui-committed-in-a0b8844">2. desktop/gpui/ (committed in a0b8844)</a></li>
     <li class="toc-l3"><a href="#3-user-global-ubuntu-start-menu-icon-install-homelocal">3. User-Global Ubuntu Start Menu &amp; Icon Install ($HOME/.local/)</a></li>
-    <li class="toc-l3"><a href="#4-hygiene-working-tree-state">4. Hygiene &amp; Working Tree State</a></li>
-    <li class="toc-l2"><a href="#environment-background-services">Environment &amp; Background Services</a></li>
+    <li class="toc-l2"><a href="#working-tree-environment-guardrails">Working Tree, Environment &amp; Guardrails</a></li>
     <li class="toc-l2"><a href="#next-steps">Next steps</a></li>
   </ul>
 </nav>
 
 <h1 id="casper-build-checkpoint">Casper Build Checkpoint</h1>
-<p><strong>Status:</strong> IN PROGRESS — Desktop Packaging &amp; User-Global GPUI Install DONE &amp; VERIFIED; awaiting final review, commit, and push
-<strong>Timestamp:</strong> 2026-12-11
-<strong>Branch / HEAD:</strong> <code>main...origin/main</code> at <code>8ed5c99</code> (<code>https://github.com/bsommers/casper</code>)</p>
+<p><strong>Status:</strong> COMPLETE — v0.1.0 release prepared locally; awaiting user confirmation to push <code>main</code> and <code>v0.1.0</code>
+<strong>Timestamp:</strong> 2026-12-20
+<strong>Branch / HEAD:</strong> <code>main...origin/main</code> (base commit <code>a0b8844</code>; <code>https://github.com/bsommers/casper</code>)</p>
 <h2 id="completed-pushed-milestones">Completed &amp; Pushed Milestones</h2>
-<div class="table-wrap"><table><thead><tr><th>Commit</th><th>Scope</th><th>Verification</th></tr></thead><tbody><tr><td><code>362b3db</code></td><td>Full v0.1.0 Casper build (T01–T15), 60 brand assets (logos, icons, die-cut stickers, monitor &amp; phone wallpapers), GitHub Pages showcase (<code>https://bsommers.github.io/casper/</code>), live <code>claude</code>/<code>agy</code> CLI check</td><td>Full Gate 3 <code>scripts/verify.sh</code> PASS <code>13/13</code> (<code>94.88%</code> line / <code>87.79%</code> branch, <code>0</code> skips)</td></tr><tr><td><code>6134705</code></td><td>Ghostly neon-grey Web UI theme + crisp White toggle; 17 upload extensions (<code>.adoc</code>, <code>.rst</code>, <code>.org</code>, <code>.pdf</code>, <code>.docx</code>, <code>.odt</code>, <code>.rtf</code>, <code>.tex</code>, etc.) + 12 export formats (<code>.txt</code>, <code>.md</code>, <code>.adoc</code>, <code>.html</code>, <code>.pdf</code>, <code>.docx</code>, <code>.odt</code>, <code>.rtf</code>, <code>.tex</code>, <code>.rst</code>, <code>.org</code>, <code>.json</code>); <code>GET /api/formats</code>, <code>POST /api/upload</code>, <code>POST /api/export</code></td><td>Live 12-format round-trip + Full Gate 3 <code>scripts/verify.sh</code> PASS <code>13/13</code> (<code>94.49%</code> line / <code>87.23%</code> branch, <code>0</code> skips)</td></tr><tr><td><code>50b97aa</code></td><td>GitHub Pages Documentation Hub rendered/raw/download links</td><td><code>scripts/verify.sh --quick</code> PASS <code>6/6</code></td></tr><tr><td><code>8ed5c99</code></td><td>Fixed literal backticks in <code>docs/index.html</code>; shipped full CommonMark+GFM TS/JS renderer (<code>docs/md-render.ts</code>, <code>docs/md-render.js</code>) + local pre-renderer (<code>scripts/build_docs_html.py</code>) generating 19 static HTML pages under <code>docs/rendered/</code> + <code>tests/smoke/test_docs_render.py</code></td><td>Node TS/JS parity suite + <code>scripts/verify.sh --quick</code> PASS <code>6/6</code></td></tr></tbody></table></div>
-<h2 id="active-uncommitted-work-desktop-packaging-user-install">Active Uncommitted Work (Desktop Packaging &amp; User Install)</h2>
+<div class="table-wrap"><table><thead><tr><th>Commit</th><th>Scope</th><th>Verification</th></tr></thead><tbody><tr><td><code>362b3db</code></td><td>Full v0.1.0 Casper build (T01–T15), 60 brand assets (logos, icons, die-cut stickers, monitor &amp; phone wallpapers), GitHub Pages showcase (<code>https://bsommers.github.io/casper/</code>), live <code>claude</code>/<code>agy</code> CLI check</td><td>Full Gate 3 <code>scripts/verify.sh</code> PASS <code>13/13</code> (<code>94.88%</code> line / <code>87.79%</code> branch, <code>0</code> skips)</td></tr><tr><td><code>6134705</code></td><td>Ghostly neon-grey Web UI theme + crisp White toggle; 17 upload extensions (<code>.adoc</code>, <code>.rst</code>, <code>.org</code>, <code>.pdf</code>, <code>.docx</code>, <code>.odt</code>, <code>.rtf</code>, <code>.tex</code>, etc.) + 12 export formats (<code>.txt</code>, <code>.md</code>, <code>.adoc</code>, <code>.html</code>, <code>.pdf</code>, <code>.docx</code>, <code>.odt</code>, <code>.rtf</code>, <code>.tex</code>, <code>.rst</code>, <code>.org</code>, <code>.json</code>); <code>GET /api/formats</code>, <code>POST /api/upload</code>, <code>POST /api/export</code></td><td>Live 12-format round-trip + Full Gate 3 <code>scripts/verify.sh</code> PASS <code>13/13</code> (<code>94.49%</code> line / <code>87.23%</code> branch, <code>0</code> skips)</td></tr><tr><td><code>50b97aa</code></td><td>GitHub Pages Documentation Hub rendered/raw/download links</td><td><code>scripts/verify.sh --quick</code> PASS <code>6/6</code></td></tr><tr><td><code>8ed5c99</code></td><td>Fixed literal backticks in <code>docs/index.html</code>; shipped full CommonMark+GFM TS/JS renderer (<code>docs/md-render.ts</code>, <code>docs/md-render.js</code>) + local pre-renderer (<code>scripts/build_docs_html.py</code>) generating 19 static HTML pages under <code>docs/rendered/</code> + <code>tests/smoke/test_docs_render.py</code></td><td>Node TS/JS parity suite + <code>scripts/verify.sh --quick</code> PASS <code>6/6</code></td></tr><tr><td><code>a0b8844</code></td><td>Electron (<code>desktop/electron/</code>) and native Rust/GPUI (<code>desktop/gpui/</code>) desktop packaging, <code>.gitignore</code>, <code>README.md</code>, <code>scripts/scan_secrets_and_paths.sh</code>, <code>tests/smoke/test_hygiene.py</code>, checkpoint sync</td><td><code>scripts/verify.sh --quick</code> PASS <code>6/6</code>, <code>scan_secrets_and_paths.sh</code>, <code>node --test</code> <code>5/5</code>, <code>cargo test</code> <code>8/8</code></td></tr></tbody></table></div>
+<h2 id="completed-desktop-packaging-user-global-install-details">Completed Desktop Packaging &amp; User-Global Install Details</h2>
 <p>User decisions verbatim:</p>
 <ul>
 <li><code>"make another set of packaging for electron or similar compact cross-platform app; and a packaging for that new GPUI or something format for executables."</code></li>
 <li><code>"install this gpui executable for my user globally so I can run it from the ubuntu start menus"</code></li>
 <li><code>"make sure we have an icon for the executiable"</code></li>
 </ul>
-<h3 id="1-desktopelectron-done-verified-uncommitted">1. <code>desktop/electron/</code> — DONE &amp; VERIFIED (uncommitted)</h3>
+<h3 id="1-desktopelectron-committed-in-a0b8844">1. <code>desktop/electron/</code> (committed in <code>a0b8844</code>)</h3>
 <ul>
 <li>Files: <code>package.json</code>, <code>electron-builder.yml</code> (Linux AppImage/deb, macOS dmg/zip, Windows nsis/portable), <code>lib/backend.js</code>, <code>preload.js</code>, <code>main.js</code>, <code>build-desktop.sh</code>, <code>test/main.test.js</code>, <code>README.md</code>.</li>
 <li>Security: <code>contextIsolation: true</code>, <code>nodeIntegration: false</code>, <code>sandbox: true</code>, <code>webSecurity: true</code>, <code>allowRunningInsecureContent: false</code>, loopback-only <code>will-navigate</code> &amp; <code>setWindowOpenHandler</code>.</li>
 <li>Verified: <code>node --test desktop/electron/test/main.test.js</code> <strong>5 passed; 0 failed; 0 skipped</strong> (including live loopback <code>casper serve</code> -&gt; <code>/api/options</code> round-trip).</li>
 </ul>
-<h3 id="2-desktopgpui-done-verified-uncommitted">2. <code>desktop/gpui/</code> — DONE &amp; VERIFIED (uncommitted)</h3>
+<h3 id="2-desktopgpui-committed-in-a0b8844">2. <code>desktop/gpui/</code> (committed in <code>a0b8844</code>)</h3>
 <ul>
 <li>Files: <code>Cargo.toml</code> (<code>gpui = "0.2.2"</code>, <code>libc = "&gt;=0.2.150, &lt;=0.2.189"</code>, <code>serde</code>, <code>serde_json</code>, compact LTO release profile), <code>Cargo.lock</code> (<code>libc v0.2.189</code>, <code>mio v1.2.4</code>), <code>build.rs</code>, <code>src/{main,app,backend,theme}.rs</code>, <code>packaging/{casper-gpui.desktop,Info.plist}</code>, <code>package.sh</code>, <code>README.md</code>.</li>
-<li><p>Dead ends &amp; fixes recorded:</p>
+<li><p>Dead ends &amp; fixes recorded (do not reintroduce):</p>
 <ol>
 <li><code>xattr 0.2.3</code> failed against <code>libc 0.2.191</code> (<code>ENOATTR</code> removed on Linux) -&gt; pinned <code>libc = "&gt;=0.2.150, &lt;=0.2.189"</code> in <code>desktop/gpui/Cargo.toml</code> and updated <code>Cargo.lock</code> to <code>0.2.189</code>.</li>
 <li><code>desktop/gpui/src/backend.rs</code> test literal <code>br#"{ "text": "## Status...</code> terminated early on <code>"##</code> -&gt; changed delimiter to <code>br###" ... "###</code>.</li>
@@ -91,34 +90,32 @@
 <li><p>Verified:</p>
 <ul>
 <li><code>cargo test --manifest-path desktop/gpui/Cargo.toml</code>: <strong>8 passed; 0 failed; 0 ignored</strong> (6 pre-existing <code>dead_code</code> warnings in <code>src/backend.rs</code>).</li>
-<li><code>bash -n desktop/gpui/package.sh</code> &amp; <code>desktop/gpui/package.sh</code> (<code>cargo build --release --locked</code>): PASS.</li>
-<li>Packaged tarball: <code>desktop/gpui/target/dist/casper-gpui-v0.1.0-x86_64-linux.tar.gz</code>, <code>SHA256SUMS</code>: <code>7c2849764deeee32a8ebb7a75a8f6f6179d61c84c99bcd34fe1515ad6357c1dc</code>.</li>
+<li><code>desktop/gpui/package.sh</code> (<code>cargo build --release --locked</code>): builds <code>desktop/gpui/target/dist/casper-gpui-v0.1.0-x86_64-linux.tar.gz</code> and <code>SHA256SUMS</code>.</li>
 </ul></li>
 </ul>
 <h3 id="3-user-global-ubuntu-start-menu-icon-install-homelocal">3. User-Global Ubuntu Start Menu &amp; Icon Install (<code>$HOME/.local/</code>)</h3>
 <ul>
-<li>Binary &amp; CLI backend: <code>$HOME/.local/bin/casper-gpui</code> (<code>12205672</code> bytes, <code>0755</code>) and symlink <code>$HOME/.local/bin/casper -&gt; &lt;repo-root&gt;/.venv/bin/casper</code>.</li>
+<li>Binary &amp; CLI backend: <code>$HOME/.local/bin/casper-gpui</code> (<code>0755</code>) and symlink <code>$HOME/.local/bin/casper -&gt; &lt;repo-root&gt;/.venv/bin/casper</code>.</li>
 <li>Hicolor icon set under <code>$HOME/.local/share/icons/hicolor/</code>: <code>casper.png</code> at <code>16x16</code>, <code>24x24</code>, <code>32x32</code>, <code>48x48</code>, <code>64x64</code>, <code>128x128</code>, <code>192x192</code>, <code>256x256</code>, <code>512x512</code>, <code>1024x1024</code>, plus <code>scalable/apps/casper.svg</code>; icon cache rebuilt with <code>gtk-update-icon-cache -f -t</code>.</li>
-<li>Desktop launcher: <code>$HOME/.local/share/applications/casper-gpui.desktop</code> (<code>Name=Casper</code>, <code>Icon=casper</code>, <code>Path=&lt;repo-root&gt;</code>, <code>Categories=Office;WordProcessor;</code>, <code>StartupWMClass=casper-gpui</code>); validated cleanly with <code>desktop-file-validate</code> (0 errors/hints) and refreshed with <code>update-desktop-database</code>.</li>
-<li>Global verification from <code>/tmp</code>: <code>casper-gpui --version</code> -&gt; <code>casper-gpui 0.1.0</code>; <code>casper-gpui --smoke --backend-url http://127.0.0.1:&lt;port&gt;</code> -&gt; <code>OK casper-gpui 0.1.0</code>.</li>
+<li>Desktop launcher: <code>$HOME/.local/share/applications/casper-gpui.desktop</code> (<code>Name=Casper</code>, <code>Icon=casper</code>, <code>Path=&lt;repo-root&gt;</code>, <code>Categories=Office;WordProcessor;</code>, <code>StartupWMClass=casper-gpui</code>); validated with <code>desktop-file-validate</code> and refreshed with <code>update-desktop-database</code>.</li>
 </ul>
-<h3 id="4-hygiene-working-tree-state">4. Hygiene &amp; Working Tree State</h3>
+<h2 id="working-tree-environment-guardrails">Working Tree, Environment &amp; Guardrails</h2>
 <ul>
-<li>Modified tracked files: <code>.gitignore</code>, <code>README.md</code>, <code>docs/CHECKPOINT.md</code>, <code>docs/rendered/CHECKPOINT.html</code>, <code>scripts/scan_secrets_and_paths.sh</code>, <code>tests/smoke/test_hygiene.py</code>.</li>
-<li>Untracked: <code>desktop/</code>, plus local <code>authors/bill/</code> (note: keep <code>raw_inputs/</code>, <code>target/</code>, <code>.venv/</code>, <code>authors/*.local.yaml</code>, <code>desktop/electron/node_modules/</code>, <code>desktop/electron/dist/</code>, <code>desktop/gpui/target/</code> untracked).</li>
-</ul>
-<h2 id="environment-background-services">Environment &amp; Background Services</h2>
-<ul>
+<li><strong>Release prep commit scope:</strong> <code>CHANGELOG.md</code>, <code>docs/CHECKPOINT.md</code>, <code>docs/rendered/CHECKPOINT.html</code>, <code>scripts/stop.sh</code>, <code>tests/system/test_scripts.py</code> (local annotated tag <code>v0.1.0</code> created after Gate 3 <code>PASS 13/13</code>).</li>
+<li><strong>Verified Gate 3 (<code>2026-12-20</code>):</strong> <code>scripts/verify.sh</code> -&gt; <strong>PASS <code>13/13</code> (<code>86s</code>, <code>skips=0</code>)</strong>; coverage <code>94.51%</code> line (<code>5472/5790</code>, min <code>90%</code>) / <code>87.23%</code> branch (<code>2076/2380</code>, min <code>85%</code>).</li>
+<li><strong>Verified Desktop Packaging:</strong> Electron <code>node --test desktop/electron/test/main.test.js</code> -&gt; <strong>5/5 passed</strong>; GPUI <code>cargo test</code> -&gt; <strong>8/8 passed</strong> (6 pre-existing <code>dead_code</code> warnings in <code>src/backend.rs</code>); <code>desktop/gpui/package.sh</code> -&gt; <code>desktop/gpui/target/dist/casper-gpui-v0.1.0-x86_64-linux.tar.gz</code> (SHA256 <code>e440b725aaf27eaab6c4a0f75d12d8c747c575617328bedd2b241570c986a482</code>).</li>
+<li><strong>Fix recorded (do not reintroduce):</strong> <code>scripts/stop.sh</code> and <code>_is_pid_alive</code> in <code>tests/system/test_scripts.py</code> now treat zombie (<code>Z</code>) processes in <code>/proc/&lt;pid&gt;/stat</code> as exited (and <code>stop.sh</code> rejects PID <code>&lt;= 1</code>), fixing <code>test_tc040_start_stop_lifecycle_and_guards</code> inside PID namespaces/sandboxes without PID-1 reaping.</li>
+<li><strong>Intentionally untracked:</strong> <code>authors/bill/</code> (7 local PDF articles; keep out of tracked files and watch <code>GC-08</code> brand-leakage checks). Keep <code>raw_inputs/</code>, <code>target/</code>, <code>.venv/</code>, <code>authors/*.local.yaml</code>, <code>desktop/electron/node_modules/</code>, <code>desktop/electron/dist/</code>, <code>desktop/gpui/target/</code> untracked.</li>
 <li><strong>Toolchain:</strong> <code>rustc 1.100.1</code>, <code>cargo 1.100.1</code>, <code>node v26.8.1</code>, <code>npm 11.19.0</code>.</li>
 <li><strong>Active background processes / subagents:</strong> None (<code>0</code> running).</li>
-<li><strong>Important guardrails:</strong> Never write absolute machine home paths into tracked files (<code>scripts/scan_secrets_and_paths.sh</code> rejects them). Re-confirm git commit/push scope (especially <code>authors/bill/</code> exclusion) before committing or pushing.</li>
+<li><strong>Guardrails:</strong> Never write absolute machine home paths into tracked files (<code>scripts/scan_secrets_and_paths.sh</code> rejects them). Do not include YAML frontmatter in <code>docs/CHECKPOINT.md</code> (<code>scripts/build_docs_html.py</code> treats <code>---</code> after text lines as Setext H2). Never push or publish tags/releases without explicit user confirmation.</li>
 </ul>
 <h2 id="next-steps">Next steps</h2>
 <ol>
-<li><code>git status -sb</code></li>
-<li><code>scripts/verify.sh --quick &amp;&amp; bash scripts/scan_secrets_and_paths.sh</code></li>
-<li><code>node --test desktop/electron/test/main.test.js &amp;&amp; cargo test --manifest-path desktop/gpui/Cargo.toml</code></li>
-<li>Review <code>git diff</code>, stage intended files (<code>desktop/electron/</code>, <code>desktop/gpui/</code>, <code>.gitignore</code>, <code>README.md</code>, <code>docs/CHECKPOINT.md</code>, <code>docs/rendered/CHECKPOINT.html</code>, <code>scripts/scan_secrets_and_paths.sh</code>, <code>tests/smoke/test_hygiene.py</code>), commit, and push once confirmed by the user.</li>
+<li>After explicit user confirmation, push <code>main</code> and annotated tag <code>v0.1.0</code>:
+<code>git push origin main &amp;&amp; git push origin v0.1.0</code></li>
+<li>Optional release assets: run <code>desktop/electron/build-desktop.sh</code> (requires network for <code>npm install</code>), then publish GitHub Release <code>v0.1.0</code> with <code>desktop/gpui/target/dist/casper-gpui-v0.1.0-x86_64-linux.tar.gz</code> and <code>SHA256SUMS</code>.</li>
+<li>Next roadmap items: decide disposition of untracked <code>authors/bill/</code>, clean up the 6 <code>dead_code</code> warnings in <code>desktop/gpui/src/backend.rs</code> + add GPUI upload/export parity, then start <code>v0.2.0</code> (<code>REWRITE_RULES</code> expansion and ADR 0007 catalog-relative voice scoring).</li>
 </ol>
     </article>
   </main>
